@@ -1,0 +1,26 @@
+import numpy as np
+
+# SOM parameters
+rows, cols = 3, 3          # map size
+lr = 0.5                   # learning rate
+epochs = 100               # training epochs
+
+def som_train(X):
+    w = np.random.rand(rows, cols, X.shape[1])  # random weights
+
+    for _ in range(epochs):
+        for x in X:
+            dist = np.linalg.norm(w - x, axis=2)
+            r, c = np.unravel_index(np.argmin(dist), (rows, cols))
+            w[r, c] += lr * (x - w[r, c])
+    return w
+
+# Example dataset: replace with whatever exam gives you
+X = np.array([
+    [1, 0, 1, 0],
+    [0, 1, 0, 1],
+    [1, 1, 0, 0]
+])
+
+weights = som_train(X)
+print("Trained SOM weights:\n", weights)

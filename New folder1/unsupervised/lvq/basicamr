@@ -1,0 +1,46 @@
+import numpy as np
+
+X = np.array([
+    [1.0, 1.0],
+    [1.2, 0.8],
+    [0.8, 1.2],   # Class 0
+
+    [4.0, 4.0],
+    [4.2, 3.8],
+    [3.8, 4.2]    # Class 1
+])
+
+y = np.array([0, 0, 0, 1, 1, 1])
+
+weights = np.array([
+    [1.2, 1.0],   # class 0 prototype
+    [3.9, 4.1]    # class 1 prototype
+])
+
+learning_rate = 0.3
+num_epochs = 10
+
+def dist(a, b):
+    return np.sum((a - b)**2)
+
+def update(weights, x, winner, label, lr):
+    if winner == label:
+        weights[winner] += lr * (x - weights[winner])
+    else:
+        weights[winner] -= lr * (x - weights[winner])
+
+    return weights
+
+
+print("Initial Weights:")
+print(weights)
+
+for epoch in range(num_epochs):
+    for i, x in enumerate(X):
+        label = y[i]
+        distances = np.array([dist(x, w) for w in weights])
+        winner = np.argmin(distances)
+        weights = update(weights, x, winner, label, learning_rate)
+
+print("\nFinal Updated Weights:")
+print(weights)

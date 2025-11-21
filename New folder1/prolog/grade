@@ -1,0 +1,7 @@
+marks(john, 85).
+marks(anu, 60).
+marks(raj, 92).
+
+grade(X, 'A') :- marks(X, M), M >= 80.
+grade(X, 'B') :- marks(X, M), M >= 60, M < 80.
+grade(X, 'C') :- marks(X, M), M < 60.

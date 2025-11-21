@@ -1,0 +1,9 @@
+symptom(fever).
+symptom(cough).
+symptom(chestpain).
+
+disease(cold) :- symptom(cough).
+disease(flu) :- symptom(fever), symptom(cough).
+disease(pneumonia) :- symptom(fever), symptom(chestpain).
+
+diagnose(X) :- disease(X).

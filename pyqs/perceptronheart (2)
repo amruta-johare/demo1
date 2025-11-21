@@ -1,0 +1,66 @@
+import random
+
+def step(x): return 1 if x>=0 else 0
+
+data=[
+    [45,230,140,1,1],
+    [30,180,120,0,0],
+    [70,280,160,1,1]
+]
+
+w=[random.random() for _ in range(4)]
+b=random.random()
+lr=0.1
+
+for _ in range(40):
+    for d in data:
+        x=d[:4]; y=d[4]
+        o=step(sum(x[i]*w[i] for i in range(4))+b)
+        e=y-o
+        for i in range(4): w[i]+=lr*e*x[i]
+        b+=lr*e
+
+print("Prediction =", step(sum([50,250,150,1][i]*w[i] for i in range(4))+b))
+
+
+
+###########################3
+# # Perceptron classifier for heart disease (toy example)
+import numpy as np
+from sklearn.linear_model import Perceptron
+from sklearn.preprocessing import StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score
+
+# Toy dataset (replace with your PS-provided 4 features and labels)
+X = np.array([[63,233,145,150],
+              [37,250,130,187],
+              [41,204,130,172],
+              [56,236,120,178],
+              [57,354,120,163]])
+y = np.array([1,0,0,1,1])
+
+X = StandardScaler().fit_transform(X)
+X_train,X_test,y_train,y_test = train_test_split(X,y,test_size=0.4,random_state=1)
+
+# In-built
+clf = Perceptron(max_iter=1000, tol=1e-3)
+clf.fit(X_train,y_train)
+print("sklearn perceptron acc:", accuracy_score(y_test, clf.predict(X_test)))
+
+# Manual perceptron
+def manual_perceptron(X,y,lr=0.01,epochs=200):
+    w = np.zeros(X.shape[1])
+    b = 0
+    for _ in range(epochs):
+        for xi, yi in zip(X,y):
+            z = np.dot(w,xi)+b
+            out = 1 if z>=0 else 0
+            e = yi - out
+            w += lr*e*xi
+            b += lr*e
+    return w,b
+
+w,b = manual_perceptron(X_train,y_train)
+preds = [1 if np.dot(w,x)+b>=0 else 0 for x in X_test]
+print("manual perceptron acc:", accuracy_score(y_test,preds))

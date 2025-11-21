@@ -1,0 +1,6 @@
+route(a, b).
+route(b, c).
+route(c, d).
+
+path(X, Y) :- route(X, Y).
+path(X, Y) :- route(X, Z), path(Z, Y).

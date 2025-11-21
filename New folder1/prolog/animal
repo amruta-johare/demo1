@@ -1,0 +1,9 @@
+animal(dog).
+animal(cat).
+animal(tiger).
+
+mammal(dog).
+mammal(cat).
+
+wild(tiger).
+pet(dog).

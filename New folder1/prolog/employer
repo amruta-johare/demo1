@@ -1,0 +1,6 @@
+employee(ram, manager, 70000).
+employee(sita, engineer, 50000).
+employee(ali, clerk, 30000).
+
+highsalary(X) :- employee(X, _, S), S >= 60000.
+designation(X, D) :- employee(X, D, _).

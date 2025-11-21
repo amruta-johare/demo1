@@ -1,0 +1,8 @@
+teaches(prof_a, ai).
+teaches(prof_b, dsa).
+takes(john, ai).
+prereq(ml, ai).
+
+can_take(Student, Course) :-
+    prereq(Course, Pre),
+    takes(Student, Pre).

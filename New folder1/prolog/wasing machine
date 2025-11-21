@@ -1,0 +1,6 @@
+dirt(high).
+load(medium).
+
+time(long) :- dirt(high), load(heavy).
+time(medium) :- dirt(medium).
+time(short) :- dirt(low).

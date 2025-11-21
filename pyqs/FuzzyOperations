@@ -1,0 +1,152 @@
+import numpy as np
+
+# Step 1: Take user input for fuzzy sets
+def input_fuzzy_set(name, elements):
+    print(f"\nEnter membership values for Set {name}:")
+    set_values = []
+    for i in range(elements):
+        val = float(input(f"  Enter value {i+1}: "))
+        set_values.append(val)
+    return set_values
+
+# Step 2: Define fuzzy operations
+#Algebraic Sum μ(A∪B) = μA + μB − μA·μB
+def algebraic_sum(A, B):
+    result = []
+    print("\nAlgebraic Sum (A union B) Calculations:")
+    for i, (a, b) in enumerate(zip(A, B)):
+        val = round(a + b - a * b, 3)
+        print(f"  Element {i+1}: ({a} + {b} - {a}*{b}) = {val}")
+        result.append(val)
+    print("Result:", result)
+    return result
+
+#Algebraic Product μ(A∩B) = μA·μB
+def algebraic_product(A, B):
+    result = []
+    print("\nAlgebraic Product (A intersection B) Calculations:")
+    for i, (a, b) in enumerate(zip(A, B)):
+        val = round(a * b, 3)
+        print(f"  Element {i+1}: ({a} * {b}) = {val}")
+        result.append(val)
+    print("Result:", result)
+    return result
+
+#Bounded Sum μ(A∪B) = min(μA + μB, 1)
+def bounded_sum(A, B):
+    result = []
+    print("\nBounded Sum (A union B) Calculations:")
+    for i, (a, b) in enumerate(zip(A, B)):
+        val = min(a + b, 1)
+        print(f"  Element {i+1}: min({a} + {b}, 1) = {val}")
+        result.append(round(val, 3))
+    print("Result:", result)
+    return result
+
+#Bounded Difference μ(A−B) = max(μA − μB, 0)
+def bounded_difference(A, B):
+    result = []
+    print("\nBounded Difference (A - B) Calculations:")
+    for i, (a, b) in enumerate(zip(A, B)):
+        val = max(a - b, 0)
+        print(f"  Element {i+1}: max({a} - {b}, 0) = {val}")
+        result.append(round(val, 3))
+    print("Result:", result)
+    return result
+
+# Step 3: Cartesian Product (Fuzzy Relation Matrix) R_{ij} = μA(i) × μB(j)
+def cartesian_product(A, B):
+    print("\nFuzzy Relation Matrix (A x B):")
+    R = [[round(a * b, 3) for b in B] for a in A]
+
+    for i, row in enumerate(R):
+        details = [f"{A[i]}*{B[j]}={R[i][j]}" for j in range(len(B))]
+        print(f"  Row {i+1}: {details}")
+
+    print("\nFinal Relation Matrix (A x B):")
+    print("        B1      B2      B3")
+    for i, row in enumerate(R):
+        row_str = "   ".join(f"{val:<6}" for val in row)
+        print(f"A{i+1}    {row_str}")
+    return R
+
+# Step 4: Fuzzy Compositions
+#Max–Min Composition: μ(C∘R)_{ij} = max[min(μC(i), μR(j))]
+def max_min_composition(C, R):
+    print("\nMax-Min Composition (C o R) Calculations:")
+    result = []
+    for j in range(len(R[0])):  # for each column in R
+        temp = [min(C[i], R[i][j]) for i in range(len(C))]
+        val = round(max(temp), 3)
+        detail = " , ".join([f"min({C[i]}, {R[i][j]})={round(min(C[i], R[i][j]),3)}" for i in range(len(C))])
+        print(f"  For column {j+1}: {detail} -> max = {val}")
+        result.append(val)
+    print("Result:", result)
+    return result
+
+# Max–Product Composition: μ(C∘R)_{ij} = max[μC(i) × μR(j)]
+def max_product_composition(C, R):
+    print("\nMax-Product Composition (C o R) Calculations:")
+    result = []
+    for j in range(len(R[0])):  # for each column in R
+        temp = [round(C[i] * R[i][j], 3) for i in range(len(C))]
+        val = round(max(temp), 3)
+        detail = " , ".join([f"({C[i]}*{R[i][j]})={temp[i]}" for i in range(len(C))])
+        print(f"  For column {j+1}: {detail} -> max = {val}")
+        result.append(val)
+    print("Result:", result)
+    return result
+
+# Step 5: Main Menu
+def main():
+    print("Fuzzy Logic Noise Control System")
+
+    # Input fuzzy sets
+    A = input_fuzzy_set("A (Silence Levels)", 3)
+    B = input_fuzzy_set("B (Effects)", 3)
+    C = input_fuzzy_set("C (Additional Silence Levels)", 3)
+
+    R = None
+
+    while True:
+        print("\nMenu:")
+        print("1. Algebraic Sum (A union B)")
+        print("2. Algebraic Product (A intersection B)")
+        print("3. Bounded Sum (A union B)")
+        print("4. Bounded Difference (A - B)")
+        print("5. Cartesian Product (A x B)")
+        print("6. Max-Min Composition (C o R)")
+        print("7. Max-Product Composition (C . R)")
+        print("8. Exit")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            algebraic_sum(A, B)
+        elif choice == "2":
+            algebraic_product(A, B)
+        elif choice == "3":
+            bounded_sum(A, B)
+        elif choice == "4":
+            bounded_difference(A, B)
+        elif choice == "5":
+            R = cartesian_product(A, B)
+        elif choice == "6":
+            if R is None:
+                print("Please compute the Cartesian Product first (Option 5).")
+            else:
+                max_min_composition(C, R)
+        elif choice == "7":
+            if R is None:
+                print("Please compute the Cartesian Product first (Option 5).")
+            else:
+                max_product_composition(C, R)
+        elif choice == "8":
+            print("Exiting program.")
+            break
+        else:
+            print("Invalid choice. Try again.")
+
+# Run program
+if __name__ == "__main__":
+    main()

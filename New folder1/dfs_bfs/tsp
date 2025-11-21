@@ -1,0 +1,36 @@
+def tsp(graph, start):
+    best_cost = float('0xffffff')
+    best_path = None
+    n = len(graph)
+
+    def dfs(city, visited, cost, path):
+        nonlocal best_cost, best_path
+
+        if len(visited) == n:
+            total_cost = cost + graph[city][start]
+            if total_cost < best_cost:
+                best_cost = total_cost
+                best_path = path + [start]
+            return
+
+        for nxt in graph[city]:
+            if nxt not in visited:
+                dfs(nxt, visited | {nxt}, cost + graph[city][nxt], path + [nxt])
+
+    dfs(start, {start}, 0, [start])
+    return best_path, best_cost
+
+
+# Weighted graph (change weights only)
+graph = {
+    'A': {'B':3,'C':4,'D':2},
+    'B': {'A':3,'C':1,'D':5},
+    'C': {'A':4,'B':1,'D':6},
+    'D': {'A':2,'B':5,'C':6}
+}
+
+print(tsp(graph, 'A'))
+#----------------------------------
+
+
+#normalbfs

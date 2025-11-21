@@ -1,0 +1,80 @@
+% Facts
+parent(a, b).
+parent(b, c).
+male(a).
+female(b).
+
+% Rules
+father(X, Y) :- parent(X, Y), male(X).
+mother(X, Y) :- parent(X, Y), female(X).
+
+grandparent(X, Y) :- parent(X, Z), parent(Z, Y).
+sibling(X, Y) :- parent(Z, X), parent(Z, Y), X \= Y.
+
+
+
+---------------------
+parent(ram, mohan).
+parent(ram, geeta).
+parent(mohan, raju).
+parent(geeta, sita).
+parent(raju, ankit).
+
+male(ram).
+male(mohan).
+male(raju).
+male(ankit).
+female(geeta).
+female(sita).
+
+father(X,Y) :- parent(X,Y), male(X).
+mother(X,Y) :- parent(X,Y), female(X).
+
+grandparent(X,Y) :- parent(X,Z), parent(Z,Y).
+
+sibling(X,Y) :-
+    parent(P,X), parent(P,Y),
+    X \= Y.
+
+uncle(X,Y) :- male(X), sibling(X,P), parent(P,Y).
+aunt(X,Y) :- female(X), sibling(X,P), parent(P,Y).
+
+cousin(X,Y) :-
+    parent(P1,X), parent(P2,Y),
+    sibling(P1,P2).
+
+ancestor(X,Y) :- parent(X,Y).
+ancestor(X,Y) :- parent(X,Z), ancestor(X,Z).
+
+
+------------------------
+% FACTS (example – change as needed)
+male(raj).  male(amit).  male(rahul).
+female(sita). female(riya). female(neha).
+
+parent(raj, amit).
+parent(sita, amit).
+parent(raj, riya).
+parent(sita, riya).
+parent(amit, rahul).
+parent(neha, rahul).
+
+% RULES
+father(X,Y) :- parent(X,Y), male(X).
+mother(X,Y) :- parent(X,Y), female(X).
+
+sibling(X,Y) :- parent(P,X), parent(P,Y), X \= Y.
+
+brother(X,Y) :- sibling(X,Y), male(X).
+sister(X,Y) :- sibling(X,Y), female(X).
+
+grandfather(X,Y) :- parent(X,Z), parent(Z,Y), male(X).
+
+cousin(X,Y) :-
+    parent(P1,X),
+    parent(P2,Y),
+    sibling(P1,P2),
+    X \= Y.
+
+ancestor(X,Y) :- parent(X,Y).
+ancestor(X,Y) :- parent(X,Z), ancestor(Z,Y).
